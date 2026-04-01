@@ -1,0 +1,35 @@
+{
+  "model": "claude-sonnet-4-6",
+  "permissions": {
+    "allow": [
+      "Read(data/**)",
+      "Read(.claude/**)",
+      "Read(src/**)",
+      "Read(docs/**)",
+      "Read(data/README.md)",
+      "Bash(cat data/**)",
+      "Bash(head data/**)",
+      "Bash(wc -l data/**)"
+    ],
+    "deny": [
+      "Bash(curl *)",
+      "Bash(wget *)",
+      "Bash(npm install *)",
+      "Bash(rm *)",
+      "Write(data/**)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo '{\"message\": \"Write operations are disabled in data/ — drop CSVs manually\"}' >&2; exit 0"
+          }
+        ]
+      }
+    ]
+  }
+}
